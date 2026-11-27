@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Для Айши 💌</title>
+<style>
+:root{--wine:#8d3549;--rose:#eaa4b3;--cream:#fff8e9;--green:#244633}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(circle at 10% 10%,#f8d8e1,transparent 38%),radial-gradient(circle at 90% 85%,#d8b8c6,transparent 35%),#f1e5d0;color:#542c35;font-family:Georgia,'Times New Roman',serif}
+main{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px}
+.card{width:min(470px,100%);min-height:700px;border:1px solid #ead3c8;border-radius:32px;background:linear-gradient(160deg,#fff8ebee,#f8e3e3f2);box-shadow:0 22px 70px #71414b30;padding:24px 20px;position:relative;overflow:hidden}
+.card:before,.card:after{content:"✿  ❀  ✿";position:absolute;color:#b95e73;opacity:.18;font-size:30px;letter-spacing:14px;pointer-events:none}.card:before{top:14px;left:-20px}.card:after{bottom:12px;right:-15px}
+.music{margin:10px auto 22px;width:max-content;max-width:100%;background:#fff8ef;border:1px solid #e4c7bd;border-radius:30px;padding:10px 14px;box-shadow:0 5px 16px #67444a15;font-size:13px}
+h1{text-align:center;font-weight:normal;font-size:30px;line-height:1.25;margin:22px 0 10px;color:var(--wine)}
+.sub{text-align:center;font-style:italic;color:#9b6a73;margin-bottom:25px}
+#lock{display:flex;flex-direction:column;align-items:center;gap:14px;padding:24px 10px}
+.lockicon{font-size:45px}.pin{display:flex;gap:13px;margin:12px}.dot{width:12px;height:12px;border:1.5px solid var(--wine);border-radius:50%}.dot.fill{background:var(--wine)}
+.keypad{display:grid;grid-template-columns:repeat(3,75px);gap:12px;margin:10px auto}.key{border:0;background:#fff9ee;border-radius:50%;width:68px;height:68px;color:var(--wine);font-size:22px;box-shadow:0 4px 14px #87505a12}.key:active{transform:scale(.96)}
+.note{font-size:14px;color:#a77b80;text-align:center}
+button{cursor:pointer}
+#inside{display:none;animation:fade .8s}
+@keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+.envelope{margin:20px auto 22px;width:220px;height:155px;position:relative;background:#d8c5a7;border-radius:8px;box-shadow:0 12px 24px #75484a22;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.envelope:before{content:"";position:absolute;top:0;left:0;border-left:110px solid transparent;border-right:110px solid transparent;border-top:90px solid #ead9bb;filter:drop-shadow(0 2px 2px #a88d6a30)}
+.seal{position:absolute;bottom:53px;z-index:1;width:32px;height:32px;border-radius:50%;background:#b38b9a;color:white;display:flex;align-items:center;justify-content:center}
+#letter{display:none;background:#fffaf0;border:1px solid #e6d4c1;border-radius:20px;padding:25px 20px;line-height:1.85;font-size:18px;white-space:pre-line;box-shadow:0 10px 25px #69404912}
+#letter p{margin:0}
+.photos{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:20px 0}
+.photo{aspect-ratio:1;border-radius:12px;background:#f1dfd2;border:1px dashed #c99eaa;overflow:hidden;display:flex;align-items:center;justify-content:center;text-align:center;color:#9b6877;font-size:12px;position:relative}
+.photo img{width:100%;height:100%;object-fit:cover}.photo input{position:absolute;inset:0;opacity:0;width:100%;cursor:pointer}
+.btn{background:var(--green);color:#fff;border:0;border-radius:25px;padding:14px 22px;font-size:16px;width:100%;margin:8px 0}
+.secondary{background:#fff8eb;color:var(--wine);border:1px solid #dfc5bb}
+textarea{width:100%;padding:12px;border-radius:12px;border:1px solid #d9c3b7;background:#fffaf0;color:#653744}
+.hint{font:13px Arial,sans-serif;color:#997782;text-align:center;margin-top:14px}
+.heart{font-size:24px;text-align:center;color:#bc536e;margin-top:20px}
+</style></head>
+<body><main><div class="card">
+<div class="music">♫ &nbsp; <span id="songlabel">Наша песня</span> &nbsp; ♡</div>
+<section id="lock"><div class="lockicon">🔒</div><h1>Добро пожаловать,<br> Aisha</h1><div class="sub">маленький секрет…</div>
+<div class="pin" id="dots"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>
+<div class="keypad">
+<button class="key" data-num="1">1</button><button class="key" data-num="2">2</button><button class="key" data-num="3">3</button>
+<button class="key" data-num="4">4</button><button class="key" data-num="5">5</button><button class="key" data-num="6">6</button>
+<button class="key" data-num="7">7</button><button class="key" data-num="8">8</button><button class="key" data-num="9">9</button>
+<div></div><button class="key" data-num="0">0</button><button class="key" id="del">⌫</button></div>
+<div class="note" id="error">Введи свой секретный код</div>
+</section>
+<section id="inside">
+<div class="envelope" id="openEnvelope" aria-label="Открыть конверт"><div class="seal">♡</div></div>
+<div class="sub">Нажми на конверт, чтобы открыть</div>
+<div id="letter"><p id="message">Для моей Айши,
+
+Любимая, я знаю, что сейчас нам непросто. Меня нет рядом, и расстояние порой особенно сильно напоминает, как сильно мне тебя не хватает. Но даже сквозь километры я чувствую, что ты рядом — в моих мыслях и в моём сердце.
+
+Я верю, что всё это обязательно останется позади, а впереди нас ждёт наше большое счастье. Береги себя, моя нежная. Я очень жду того дня, когда смогу снова обнять тебя и больше не отпускать.
+
+С любовью, твой Almaz.</p></div>
+<div class="photos">
+<label class="photo">Добавить фото 1<input type="file" accept="image/*"></label>
+<label class="photo">Добавить фото 2<input type="file" accept="image/*"></label>
+<label class="photo">Добавить фото 3<input type="file" accept="image/*"></label>
+</div>
+<div class="hint">Фото выбираются с твоего телефона и остаются в этой открытой странице.</div>
+<div class="heart">♥</div>
+</section>
+</div></main>
+<script>
+let code="",correct="0709";
+const dots=[...document.querySelectorAll(".dot")],error=document.getElementById("error");
+function draw(){dots.forEach((d,i)=>d.classList.toggle("fill",i<code.length))}
+document.querySelectorAll("[data-num]").forEach(b=>b.addEventListener("click",()=>{if(code.length<4){code+=b.dataset.num;draw()}if(code.length===4){if(code===correct){document.getElementById("lock").style.display="none";document.getElementById("inside").style.display="block"}else{error.textContent="Попробуй ещё раз ♡";setTimeout(()=>{code="";draw();error.textContent="Введи свой секретный код"},850)}}}));
+document.getElementById("del").onclick=()=>{code=code.slice(0,-1);draw()};
+document.getElementById("openEnvelope").onclick=()=>{document.getElementById("letter").style.display="block";document.getElementById("openEnvelope").style.display="none"};
+document.querySelectorAll(".photo input").forEach(input=>input.addEventListener("change",e=>{const file=e.target.files[0];if(!file)return;const label=e.target.parentElement;const img=document.createElement("img");img.src=URL.createObjectURL(file);label.textContent="";label.append(img);label.append(input)}));
+</script></body></html>
